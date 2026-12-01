@@ -617,15 +617,15 @@ function Kpi({ icon, label, value, sub, side, delay }: { icon: ReactNode; label:
 }
 
 function Delta({ now, prev, days }: { now: number; prev: number; days: number }) {
-  if (!prev && !now) return <>за {days} {plural(days, tr("день"), tr("дня"), tr("дней"))}</>;
-  if (!prev) return <>за {days} {plural(days, tr("день"), tr("дня"), tr("дней"))}</>;
+  if (!prev && !now) return <>over {days} {plural(days, tr("день"), tr("дня"), tr("дней"))}</>;
+  if (!prev) return <>over {days} {plural(days, tr("день"), tr("дня"), tr("дней"))}</>;
   const d = Math.round(((now - prev) / prev) * 100);
   return (
     <span>
       <span className={d > 0 ? 'text-ok' : d < 0 ? 'text-warn' : ''}>
         {d > 0 ? '↑' : d < 0 ? '↓' : '='} {Math.abs(d)}%
       </span>{' '}
-      к прошлым {days} дн.
+      vs the previous {days} days
     </span>
   );
 }
@@ -657,7 +657,7 @@ function SizeBars({ jobs }: { jobs: JobC[] }) {
                     <TipTitle>{j.name}</TipTitle>
                     <TipRow color={j.color} label={tr("Текущие файлы")} value={bytes(l.dataBytes)} />
                     <TipRow color="var(--line-2)" label={tr("Резервные версии")} value={bytes(l.versionsBytes)} />
-                    <TipRow strong label={`${l.files.toLocaleString('ru-RU')} ${plural(l.files, tr("файл"), tr("файла"), tr("файлов"))}`} value={bytes(l.bytes)} />
+                    <TipRow strong label={`${l.files.toLocaleString('en-US')} ${plural(l.files, tr("файл"), tr("файла"), tr("файлов"))}`} value={bytes(l.bytes)} />
                   </>
                 ),
               })
@@ -670,7 +670,7 @@ function SizeBars({ jobs }: { jobs: JobC[] }) {
               </span>
               <span className="num shrink-0 text-ink-2">
                 {bytes(l.bytes)}
-                {l.versionsBytes > 0 && <span className="text-ink-3"> · версии {bytes(l.versionsBytes)}</span>}
+                {l.versionsBytes > 0 && <span className="text-ink-3"> · versions {bytes(l.versionsBytes)}</span>}
               </span>
             </div>
             <div className="flex h-[10px] overflow-hidden rounded-full bg-sunken">
@@ -714,7 +714,7 @@ function VersionsTimeline({ m }: { m: Model }) {
                     <span className="text-ink-2">
                       {vs.length} {plural(vs.length, tr("версия"), tr("версии"), tr("версий"))}
                     </span>
-                    {total > 0 && ` · ${bytes(total)}`} · {limited ? `храним ${j.keepDays} ${plural(j.keepDays, tr("день"), tr("дня"), tr("дней"))}` : tr("храним все")}
+                    {total > 0 && ` · ${bytes(total)}`} · {limited ? `keeping ${j.keepDays} ${plural(j.keepDays, tr("день"), tr("дня"), tr("дней"))}` : tr("храним все")}
                   </>
                 )}
               </span>
@@ -739,10 +739,10 @@ function VersionsTimeline({ m }: { m: Model }) {
                         y: e.clientY,
                         node: (
                           <>
-                            <TipTitle>Версия {when(v.ts)}</TipTitle>
+                            <TipTitle>Version {when(v.ts)}</TipTitle>
                             <TipRow label={tr("Размер")} value={v.bytes == null ? '—' : bytes(v.bytes)} />
                             <TipRow label={tr("Файлов")} value={v.files ?? '—'} />
-                            <TipRow label={tr("Удалится")} value={!j.versionsEnabled ? tr("при следующей копии") : limited ? (left_ ? `через ${left_} ${plural(left_, tr("день"), tr("дня"), tr("дней"))}` : tr("при следующей копии")) : tr("не удаляется")} />
+                            <TipRow label={tr("Удалится")} value={!j.versionsEnabled ? tr("при следующей копии") : limited ? (left_ ? `in ${left_} ${plural(left_, tr("день"), tr("дня"), tr("дней"))}` : tr("при следующей копии")) : tr("не удаляется")} />
                           </>
                         ),
                       })
@@ -752,7 +752,7 @@ function VersionsTimeline({ m }: { m: Model }) {
               })}
             </div>
             <div className="num mt-1 flex justify-between text-[10.5px] text-ink-3">
-              <span>{!j.versionsEnabled ? tr("удалятся при следующем запуске") : limited ? `${j.keepDays} дн. назад — удаляются` : tr("не удаляются")}</span>
+              <span>{!j.versionsEnabled ? tr("удалятся при следующем запуске") : limited ? `deleted after ${j.keepDays} days` : tr("не удаляются")}</span>
               <span>{tr("сейчас")}</span>
             </div>
           </div>
@@ -804,11 +804,11 @@ function Heatmap({ heat }: { heat: number[][] }) {
         ))}
       </div>
       <div className="mt-3 flex items-center justify-end gap-1.5 text-[10.5px] text-ink-3">
-        реже
+        less often
         {[0, 0.25, 0.5, 0.75, 1].map((k) => (
           <i key={k} className="h-2.5 w-2.5 rounded-[3px]" style={{ background: k ? `color-mix(in oklab, var(--accent) ${18 + 82 * k}%, var(--sunken))` : 'var(--sunken)' }} />
         ))}
-        чаще
+        more often
       </div>
       <Tip tip={tip} />
     </div>
@@ -859,7 +859,7 @@ export function Stats({ state, onSelectJob }: { state: AppState; onSelectJob: (i
           <span className="text-err">{error}</span>
         ) : (
           <>
-            <Spinner /> Считаю объёмы копий…
+            <Spinner /> Measuring the copies…
           </>
         )}
       </div>
@@ -883,7 +883,7 @@ export function Stats({ state, onSelectJob }: { state: AppState; onSelectJob: (i
             <div className="eyebrow">{tr("Все задания")}</div>
             <h1 className="mt-1 text-[26px] font-semibold leading-tight tracking-[-0.03em] text-ink">{tr("Статистика")}</h1>
             <p className="mt-1 text-[12.5px] text-ink-3">
-              {m.jobs.length} {plural(m.jobs.length, tr("задание"), tr("задания"), tr("заданий"))} · размеры посчитаны {ago(m.now)}
+              {m.jobs.length} {plural(m.jobs.length, tr("задание"), tr("задания"), tr("заданий"))} · sizes measured {ago(m.now)}
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -906,7 +906,7 @@ export function Stats({ state, onSelectJob }: { state: AppState; onSelectJob: (i
         {state.jobs.some((j) => j.link && !j.link.ok) && (
           <div className="rise mb-4 rounded-2xl border border-err/30 bg-err/8 px-5 py-4">
             <div className="flex items-center gap-2 text-[13px] font-medium text-err">
-              <IAlert size={14} /> Нет связи
+              <IAlert size={14} /> No connection
             </div>
             <ul className="mt-2 space-y-1.5">
               {state.jobs
@@ -925,13 +925,13 @@ export function Stats({ state, onSelectJob }: { state: AppState; onSelectJob: (i
         )}
 
         <div className="grid grid-cols-2 gap-3 @3xl:grid-cols-3 @6xl:grid-cols-6">
-          <Kpi delay={0} icon={<IDisk size={12} />} label={tr("На диске")} value={bytes(m.onDisk)} sub={`${m.onDiskFiles.toLocaleString('ru-RU')} ${plural(m.onDiskFiles, tr("файл"), tr("файла"), tr("файлов"))}`} />
+          <Kpi delay={0} icon={<IDisk size={12} />} label={tr("На диске")} value={bytes(m.onDisk)} sub={`${m.onDiskFiles.toLocaleString('en-US')} ${plural(m.onDiskFiles, tr("файл"), tr("файла"), tr("файлов"))}`} />
           <Kpi
             delay={40}
             icon={<ILayers size={12} />}
             label={tr("Резервные версии")}
             value={`${m.versions.length}`}
-            sub={m.versions.length ? `${bytes(m.versionsBytes)} · старшей ${Math.max(0, Math.floor((m.now - m.oldestVersion) / DAY))} дн.` : tr("пока не было")}
+            sub={m.versions.length ? `${bytes(m.versionsBytes)} · oldest is ${Math.max(0, Math.floor((m.now - m.oldestVersion) / DAY))} days` : tr("пока не было")}
           />
           <Kpi delay={80} icon={<IDown size={12} />} label={tr("Скачано")} value={bytes(t.bytes)} sub={<Delta now={t.bytes} prev={m.prev.bytes} days={days} />} side={<Spark values={m.perDay.map((d) => Object.values(d).reduce((a, b) => a + b, 0))} />} />
           <Kpi
@@ -942,12 +942,12 @@ export function Stats({ state, onSelectJob }: { state: AppState; onSelectJob: (i
             sub={
               <span>
                 <span className="text-ok">{t.ok}</span> · <span className="text-warn">{t.warn}</span> · <span className="text-err">{t.error}</span>
-                {t.stopped ? <span> · {t.stopped} стоп</span> : null}
+                {t.stopped ? <span> · {t.stopped} stopped</span> : null}
               </span>
             }
           />
           <Kpi delay={160} icon={<ICheck size={12} />} label={tr("Успешность")} value={m.success === null ? '—' : `${Math.round(m.success)}%`} sub={m.streak ? `${m.streak} ${tr("успешных подряд")}` : tr("серии пока нет")} side={<Ring value={m.success} />} />
-          <Kpi delay={200} icon={<IClock size={12} />} label={tr("В работе")} value={duration(t.seconds)} sub={avgSpeed ? `в среднем ${speed(avgSpeed)}` : `${t.files.toLocaleString('ru-RU')} файлов`} />
+          <Kpi delay={200} icon={<IClock size={12} />} label={tr("В работе")} value={duration(t.seconds)} sub={avgSpeed ? `${speed(avgSpeed)} on average` : `${t.files.toLocaleString('en-US')} files`} />
         </div>
 
         <div className="mt-4 grid grid-cols-1 gap-4 @5xl:grid-cols-12">
@@ -967,7 +967,7 @@ export function Stats({ state, onSelectJob }: { state: AppState; onSelectJob: (i
               mark={(i) => m.errorDays.has(m.keys[i])}
               extraTip={(i) => {
                 const d = m.statusPerDay[i];
-                return d?.runs ? <TipRow strong label={tr("Запусков")} value={`${d.runs}${d.error ? ` · ошибок ${d.error}` : ''}`} /> : null;
+                return d?.runs ? <TipRow strong label={tr("Запусков")} value={`${d.runs}${d.error ? ` · ${d.error} errors` : ''}`} /> : null;
               }}
             />
           </Card>
@@ -1053,7 +1053,7 @@ export function Stats({ state, onSelectJob }: { state: AppState; onSelectJob: (i
               <Record icon={<IDisk size={14} />} label={tr("Самый большой запуск")} value={m.records.biggest?.bytes ? bytes(m.records.biggest.bytes) : '—'} sub={m.records.biggest?.bytes ? `${m.records.biggest.job.name}, ${when(runAt(m.records.biggest))}` : undefined} />
               <Record icon={<IBolt size={14} />} label={tr("Максимальная скорость")} value={m.records.fastest?.speed ? speed(m.records.fastest.speed) : '—'} sub={m.records.fastest?.speed ? m.records.fastest.job.name : undefined} />
               <Record icon={<IClock size={14} />} label={tr("Самый долгий")} value={m.records.longest ? duration(runSec(m.records.longest)) : '—'} sub={m.records.longest ? `${m.records.longest.job.name}, ${when(runAt(m.records.longest))}` : undefined} />
-              <Record icon={<IFile size={14} />} label={tr("Больше всего файлов")} value={m.records.files?.files ? m.records.files.files.toLocaleString('ru-RU') : '—'} sub={m.records.files?.files ? m.records.files.job.name : undefined} />
+              <Record icon={<IFile size={14} />} label={tr("Больше всего файлов")} value={m.records.files?.files ? m.records.files.files.toLocaleString('en-US') : '—'} sub={m.records.files?.files ? m.records.files.job.name : undefined} />
               <Record icon={<ICheck size={14} />} label={tr("Успешных подряд")} value={m.streak || '—'} sub={tr("считая от последнего запуска")} />
               <Record icon={<IAlert size={14} />} label={tr("Последняя ошибка")} value={m.lastError ? ago(runAt(m.lastError)) : tr("не было")} sub={m.lastError?.job.name} />
             </div>
@@ -1070,7 +1070,7 @@ export function Stats({ state, onSelectJob }: { state: AppState; onSelectJob: (i
                     <div className="min-w-0 flex-1">
                       <div className="line-clamp-2 text-[12.5px] text-ink">{e.message}</div>
                       <div className="mt-0.5 truncate text-[11px] text-ink-3">
-                        {[...e.jobs].join(', ')} · последний раз {when(e.last)}
+                        {[...e.jobs].join(', ')} · last {when(e.last)}
                       </div>
                     </div>
                   </li>
@@ -1079,7 +1079,7 @@ export function Stats({ state, onSelectJob }: { state: AppState; onSelectJob: (i
             ) : (
               <Empty>
                 <span className="flex items-center gap-2 text-ok">
-                  <ICheck size={14} /> За этот период ошибок не было
+                  <ICheck size={14} /> No errors in this period
                 </span>
               </Empty>
             )}
@@ -1112,7 +1112,7 @@ export function Stats({ state, onSelectJob }: { state: AppState; onSelectJob: (i
             )}
           </Card>
 
-          <Card className="@5xl:col-span-12" delay={520} title={tr("По заданиям")} hint={`За ${days} ${plural(days, tr("день"), tr("дня"), tr("дней"))}. Нажмите на строку, чтобы открыть задание.`}>
+          <Card className="@5xl:col-span-12" delay={520} title={tr("По заданиям")} hint={`Over ${days} ${plural(days, tr("день"), tr("дня"), tr("дней"))}. Click a row to open the job.`}>
             <div className="-mx-2 overflow-x-auto">
               <table className="w-full min-w-[760px] border-separate border-spacing-0 text-[12.5px]">
                 <thead>

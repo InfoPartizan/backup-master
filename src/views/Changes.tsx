@@ -37,8 +37,8 @@ function Group({ title, tone, list, hint, filter }: { title: string; tone: 'acce
               </span>
             </li>
           ))}
-          {items.length > 1500 && <li className="px-4 py-2 text-[11.5px] text-ink-3">и ещё {items.length - 1500}</li>}
-          {list.count > list.items.length && <li className="px-4 py-2 text-[11.5px] text-ink-3">Показаны первые {list.items.length} из {list.count}</li>}
+          {items.length > 1500 && <li className="px-4 py-2 text-[11.5px] text-ink-3">and {items.length - 1500} more</li>}
+          {list.count > list.items.length && <li className="px-4 py-2 text-[11.5px] text-ink-3">Showing the first {list.items.length} of {list.count}</li>}
         </ul>
       )}
     </div>
@@ -78,15 +78,15 @@ export function Changes({ job, checking, progress, busy }: { job: Job; checking:
           <div className="text-[13.5px] font-medium text-ink">{t("Анализ следующего запуска")}</div>
           <div className="text-[12px] text-ink-3">
             {checking
-              ? `Сверяю файлы… проверено ${progress?.checks ?? 0}`
+              ? `Comparing files… ${progress?.checks ?? 0} checked`
               : result?.at
-                ? `Проверено ${ago(result.at)}${result.hashType && result.hashType !== 'none' ? ` · ${t("сравнение по")} ${result.hashType.toUpperCase()}` : ` · ${t("сравнение по размеру")}`}`
+                ? `Checked ${ago(result.at)}${result.hashType && result.hashType !== 'none' ? ` · ${t("сравнение по")} ${result.hashType.toUpperCase()}` : ` · ${t("сравнение по размеру")}`}`
                 : t("Ничего не копируется — только сравнение двух сторон.")}
           </div>
         </div>
         {checking ? (
           <Button onClick={() => window.bm.stopJob(job.id)} icon={<Spinner size={13} />}>
-            Остановить
+            Stop
           </Button>
         ) : (
           <Button onClick={run} disabled={busy}>
@@ -119,15 +119,15 @@ export function Changes({ job, checking, progress, busy }: { job: Job; checking:
             </div>
             {total > 0 && (
               <Button variant="primary" onClick={() => window.bm.runJob(job.id)} disabled={busy}>
-                Запустить копирование
+                Start the copy
               </Button>
             )}
           </div>
-          <Group title={`Новые — появятся ${dstName}`} tone="accent" list={result.newFiles} filter={filter} />
+          <Group title={`New — will appear in ${dstName}`} tone="accent" list={result.newFiles} filter={filter} />
           <Group title={t("Изменились — будут обновлены")} tone="info" list={result.changed} hint={job.versions.enabled ? t("старые версии сохранятся") : undefined} filter={filter} />
           {job.direction !== 'bisync' && (
             <Group
-              title={dropExtras ? `Нет ${srcName} — будут удалены` : `Есть только ${dstName}`}
+              title={dropExtras ? `Missing from ${srcName} — will be deleted` : `Only in ${dstName}`}
               tone={dropExtras ? 'err' : 'muted'}
               hint={dropExtras ? (job.versions.enabled ? t("переедут в папку версий") : t("удалятся без возврата")) : t("останутся, режим «копия»")}
               list={result.extra}

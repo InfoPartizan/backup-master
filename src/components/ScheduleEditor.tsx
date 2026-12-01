@@ -122,7 +122,7 @@ export function ScheduleEditor({ value, onChange, direction, localSource = false
           error={preview.error ? t("Правило не распознано") : undefined}
           hint={
             <>
-              Пять полей: минута, час, день месяца, месяц, день недели. <span className="mono">0 3 * * 1-5</span> {t("— в 03:00 по будням,")} <span className="mono">*/20 9-18 * * *</span> — каждые 20 минут днём.
+              Five fields: minute, hour, day of month, month, day of week. <span className="mono">0 3 * * 1-5</span> {t("— в 03:00 по будням,")} <span className="mono">*/20 9-18 * * *</span> — every 20 minutes during the day.
             </>
           }
         >

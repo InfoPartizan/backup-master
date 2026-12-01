@@ -59,7 +59,7 @@ export function RunTape({
         <div className="pointer-events-none absolute bottom-full left-0 mb-2 rounded-lg border border-line bg-surface px-3 py-2 text-[12px] shadow-pop">
           <div className="num font-medium text-ink">{stamp(hover.startedAt)}</div>
           <div className="num text-ink-3">
-            {hover.status === 'error' ? hover.error || t("Ошибка") : `${hover.files} файлов · ${bytes(hover.bytes)} · ${duration((hover.endedAt - hover.startedAt) / 1000)}`}
+            {hover.status === 'error' ? hover.error || t("Ошибка") : `${hover.files} files · ${bytes(hover.bytes)} · ${duration((hover.endedAt - hover.startedAt) / 1000)}`}
           </div>
         </div>
       )}

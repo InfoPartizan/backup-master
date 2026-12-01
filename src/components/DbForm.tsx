@@ -92,7 +92,7 @@ export function DbForm({
           aside={
             hasPassword && pass !== '' ? (
               <button type="button" className="text-[11.5px] text-ink-3 hover:text-err" onClick={() => onPass('')}>
-                удалить
+                Remove
               </button>
             ) : null
           }
@@ -111,7 +111,7 @@ export function DbForm({
         {probe?.ok && (
           <span className="flex items-center gap-1.5 text-[12.5px] text-ok">
             <ICheck size={13} />
-            {probe.version} · {listed.length} {plural(listed.length, t("база"), t("базы"), t("баз"))} · {probe.ms} мс
+            {probe.version} · {listed.length} {plural(listed.length, t("база"), t("базы"), t("баз"))} · {probe.ms} ms
           </span>
         )}
       </div>
@@ -156,9 +156,9 @@ export function DbForm({
           <div className="rounded-xl border border-dashed border-line-2 px-3 py-3 text-[12px] text-ink-3">
             {all
               ? value.exclude.length
-                ? `Все базы, кроме: ${value.exclude.join(', ')}. Новые базы тоже попадут в копию.`
+                ? `All databases except: ${value.exclude.join(', ')}. New databases are included too.`
                 : t("Все базы на сервере, включая новые. Нажмите «Проверить», чтобы увидеть список и снять лишние.")
-              : `Выбрано: ${value.databases.join(', ')}`}
+              : `Selected: ${value.databases.join(', ')}`}
           </div>
         )}
         {all && listed.length > 0 && <div className="mt-1.5 text-[12px] text-ink-3">{t("Базы, которые появятся позже, тоже будут копироваться.")}</div>}
@@ -213,7 +213,7 @@ export function KeepEditor({ value, onChange, schedule }: { value: Keep; onChang
         </div>
       </div>
       <div className="mt-2 text-[12px] text-ink-3">
-        {off ? t("Нули везде — дампы не удаляются никогда.") : `Около ${keepCount(value, schedule)} дампов на каждую базу. Самый свежий дамп не удаляется никогда.`}
+        {off ? t("Нули везде — дампы не удаляются никогда.") : `About ${keepCount(value, schedule)} dumps per database. The newest dump is never deleted.`}
       </div>
     </div>
   );

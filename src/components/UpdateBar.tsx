@@ -16,7 +16,7 @@ interface Prog {
 
 const dismissed = () => localStorage.getItem('bm-update-dismissed') || '';
 
-/** Notification card. After it is closed, the title bar keeps an «Обновить» button. */
+/** Notification card. After it is closed, the title bar keeps an “Update” button. */
 export function UpdateBar() {
   const [offer, setOffer] = useState<Offer | null>(null);
   const [hidden, setHidden] = useState(dismissed);
@@ -65,8 +65,8 @@ export function UpdateBar() {
           {prog?.phase === 'launching'
             ? t("Установщик скачан. Открываю его — дальше установка идёт как обычно.")
             : prog
-              ? `Скачиваю версию ${offer.version}`
-              : `Вышла версия ${offer.version}${offer.notes ? `. ${offer.notes}` : ''}. Скачается установщик, и его можно будет поставить поверх текущей программы.`}
+              ? `Downloading version ${offer.version}`
+              : `Version ${offer.version} is available${offer.notes ? `. ${offer.notes}` : ''}. The installer downloads and can be installed over the current app.`}
         </p>
         {prog && (
           <div className="mt-4 h-2 overflow-hidden rounded-full bg-sunken">
@@ -83,10 +83,10 @@ export function UpdateBar() {
         {!prog && (
           <div className="mt-4 flex items-center justify-end gap-2">
             <button type="button" className="px-2 text-[13px] text-ink-3 hover:text-ink" onClick={later}>
-              Позже
+              Later
             </button>
             <Button size="sm" variant="primary" onClick={install}>
-              Обновить
+              Update
             </Button>
           </div>
         )}

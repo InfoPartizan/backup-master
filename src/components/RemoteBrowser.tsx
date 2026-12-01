@@ -179,7 +179,7 @@ export function RemoteBrowser({
           <div className="flex h-full items-center justify-center text-[12px] text-ink-3">{t("Папка пуста")}</div>
         ) : loading ? (
           <div className="flex h-full items-center justify-center gap-2 text-[12px] text-ink-3">
-            <Spinner size={14} /> Открываю папку…
+            <Spinner size={14} /> Opening folder…
           </div>
         ) : (
           <ul className={cx('py-1', busy && 'pointer-events-none opacity-50')}>
@@ -214,7 +214,7 @@ export function RemoteBrowser({
                 <span className="num text-[11.5px]">{bytes(e.size)}</span>
               </li>
             ))}
-            {files.length > 200 && <li className="px-3 py-1.5 text-[11.5px] text-ink-3">и ещё {files.length - 200} файлов</li>}
+            {files.length > 200 && <li className="px-3 py-1.5 text-[11.5px] text-ink-3">and {files.length - 200} more files</li>}
           </ul>
         )}
       </div>

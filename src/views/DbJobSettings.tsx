@@ -119,7 +119,7 @@ export function DbJobSettings({ state, job, onDelete, onScroll }: { state: AppSt
               <div className="flex gap-2">
                 <input className="field mono" value={draft.localPath} onChange={(e) => set('localPath', e.target.value)} spellCheck={false} />
                 <Button onClick={pickLocal} icon={<IFolder size={13} />}>
-                  Выбрать
+                  Choose
                 </Button>
               </div>
             </Field>
@@ -158,7 +158,7 @@ export function DbJobSettings({ state, job, onDelete, onScroll }: { state: AppSt
         <Section id="danger" title={t("Удаление")}>
           <div className="flex max-w-[720px] items-center gap-3">
             <Button variant="danger" onClick={onDelete}>
-              Удалить задание
+              Delete job
             </Button>
             <span className="text-[12px] text-ink-3">{t("Дампы на диске не удаляются, если не отметить это отдельно.")}</span>
           </div>
@@ -177,10 +177,10 @@ export function DbJobSettings({ state, job, onDelete, onScroll }: { state: AppSt
               setError('');
             }}
           >
-            Отменить
+            Cancel
           </Button>
           <Button variant="primary" size="sm" onClick={save} disabled={saving}>
-            Сохранить
+            Save
           </Button>
         </div>
       )}

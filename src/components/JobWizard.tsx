@@ -74,8 +74,8 @@ export function JobWizard({ state, onClose, onCreated }: { state: AppState; onCl
     if (isDb) return `${base} · ${dbCfg.databases.length === 1 ? dbCfg.databases[0] : dbCfg.engine === 'mysql' ? 'MySQL' : 'PostgreSQL'}`;
     const paths = picked.length ? picked : [remotePath];
     const seg = paths.length > 1 ? '' : lastSegment(paths[0] || '');
-    if (local) return seg ? `${seg} · копия` : '';
-    if (paths.length > 1) return base ? `${base} · ${paths.length} папки` : `${paths.length} папки`;
+    if (local) return seg ? `${seg} · copy` : '';
+    if (paths.length > 1) return base ? `${base} · ${paths.length} folders` : `${paths.length} folders`;
     return seg && seg !== base ? `${base} · ${seg}` : base;
   }, [remotePath, picked, conn, local, isDb, dbCfg]);
   const finalName = (nameTouched ? name : autoName).trim() || t("Новая копия");
@@ -197,17 +197,17 @@ export function JobWizard({ state, onClose, onCreated }: { state: AppState; onCl
   const summary = (() => {
     if (!conn && !local) return '';
     const when = schedule.kind === 'manual' ? t("По кнопке") : scheduleText(schedule);
-    if (isDb) return `${when} заходить на ${connLabel(conn)} по SSH и снимать дамп ${engineLabel[dbCfg.engine]} (${dbScopeText(dbCfg)}) в ${localPath}. Хранятся ${keepText(keep)}.`;
+    if (isDb) return `${when} sign in to ${connLabel(conn)} over SSH and dump ${engineLabel[dbCfg.engine]} (${dbScopeText(dbCfg)}) into ${localPath}. Kept: ${keepText(keep)}.`;
     const paths = picked.length ? picked : [remotePath];
     const from = local
       ? remotePath
       : paths.length > 1
         ? `${connLabel(conn)} (${paths.map((p) => remoteAbs(conn, p)).join(', ')})`
         : `${connLabel(conn)}:${remoteAbs(conn, paths[0] || '')}`;
-    if (direction === 'bisync') return `${when} синхронизировать ${from} и ${localPath} в обе стороны. Изменения с любой стороны попадут на другую; при конфликте побеждает более новый файл.`;
-    const verb = local ? `копировать ${from} в ${localPath}` : direction === 'download' ? `скачивать ${from} в ${localPath}` : `выгружать ${localPath} в ${from}`;
+    if (direction === 'bisync') return `${when} sync ${from} and ${localPath} both ways. A change on either side is copied to the other. If they conflict, the newer file wins.`;
+    const verb = local ? `copy ${from} to ${localPath}` : direction === 'download' ? `download ${from} to ${localPath}` : `upload ${localPath} to ${from}`;
     const tail = mirror
-      ? ` Файлы, удалённые в источнике, удалятся и в копии${versionMode !== 'off' ? t(", но сначала переедут в папку версий") : ''}.`
+      ? ` Files deleted at the source are also deleted in the copy${versionMode !== 'off' ? t(", но сначала переедут в папку версий") : ''}.`
       : t(" Ничего не удаляется: удалённое в источнике остаётся в копии.");
     return `${when} ${verb}.${tail}`;
   })();
@@ -240,7 +240,7 @@ export function JobWizard({ state, onClose, onCreated }: { state: AppState; onCl
           </ol>
           <div className="mt-auto">
             <Button variant="ghost" onClick={onClose} className="-ml-2">
-              Отмена
+              Cancel
             </Button>
           </div>
         </div>
@@ -248,7 +248,7 @@ export function JobWizard({ state, onClose, onCreated }: { state: AppState; onCl
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="flex items-center justify-between px-8 pt-6">
             <div>
-              <div className="eyebrow">Шаг {step + 1} из 3</div>
+              <div className="eyebrow">Step {step + 1} of 3</div>
               <div className="mt-1 text-[18px] font-semibold tracking-[-0.015em]">
                 {isDb
                   ? step === 0
@@ -283,7 +283,7 @@ export function JobWizard({ state, onClose, onCreated }: { state: AppState; onCl
                 )}
                 {!addingConn && !editConn && isDb && (
                   <Callout>
-                    MySQL, MariaDB или PostgreSQL. Программа заходит на сервер по SSH и делает дамп прямо там, поэтому базе не нужен доступ из интернета. Подходит сервер, добавленный как SFTP.
+                    MySQL, MariaDB or PostgreSQL. The app signs in over SSH and dumps the database there, so the database does not need to be reachable from the internet. Use a server added as SFTP.
                   </Callout>
                 )}
                 {!addingConn && !editConn && (
@@ -403,11 +403,11 @@ export function JobWizard({ state, onClose, onCreated }: { state: AppState; onCl
                   <div className="mt-2 text-[12px] text-ink-3">
                     {picked.length > 1 ? (
                       <>
-                        В одну папку на компьютере: {picked.map((p) => remoteAbs(conn, p)).join(' · ')}. Каждая ляжет отдельной папкой.
+                        Into one folder on this computer: {picked.map((p) => remoteAbs(conn, p)).join(' · ')}. Each one lands in its own folder.
                       </>
                     ) : (
                       <>
-                        Выбрано: <span className="mono text-ink">{remoteAbs(conn, picked[0] || remotePath)}</span>
+                        Selected: <span className="mono text-ink">{remoteAbs(conn, picked[0] || remotePath)}</span>
                         {!picked.length && !remotePath && <span> {t("— домашняя папка")}</span>}
                         {picked.length === 1 && <span> {t("· отмечена одна папка")}</span>}
                       </>
@@ -430,7 +430,7 @@ export function JobWizard({ state, onClose, onCreated }: { state: AppState; onCl
                   {localBase && (
                     <label className="mt-2.5 flex items-center gap-2.5 text-[12.5px] text-ink-2">
                       <Toggle checked={subfolder} onChange={setSubfolder} />
-                      Создать внутри отдельную папку «{safeFolder}»
+                      Create a folder named “{safeFolder}” inside
                     </label>
                   )}
                 </div>
@@ -539,13 +539,13 @@ export function JobWizard({ state, onClose, onCreated }: { state: AppState; onCl
           <div className="flex items-center gap-3 border-t border-line px-8 py-3.5">
             {step > 0 && (
               <Button variant="ghost" onClick={() => setStep(step - 1)}>
-                Назад
+                Back
               </Button>
             )}
             <div className="flex-1" />
             {step === 2 && (
               <label className="flex items-center gap-2 text-[12.5px] text-ink-2">
-                <Toggle checked={runNow} onChange={setRunNow} /> Запустить сразу
+                <Toggle checked={runNow} onChange={setRunNow} /> Run now
               </label>
             )}
             {step === 0 && (addingConn || editConn) ? (
@@ -585,7 +585,7 @@ export function JobWizard({ state, onClose, onCreated }: { state: AppState; onCl
                 setDropConn(null);
               }}
             >
-              Удалить
+              Delete
             </Button>
           )}
         </>
@@ -595,7 +595,7 @@ export function JobWizard({ state, onClose, onCreated }: { state: AppState; onCl
         <div className="px-6 py-5 text-[13px] leading-relaxed text-ink-2">
           {usedBy.length ? (
             <>
-              <p>«{dropConn.name || dropConn.host}» используется в заданиях. Сначала удалите их полностью:</p>
+              <p>“{dropConn.name || dropConn.host}” is used by jobs. Delete those jobs first:</p>
               <ul className="mt-2 list-disc pl-5 text-ink">
                 {usedBy.map((j) => (
                   <li key={j.id}>{j.name}</li>
@@ -603,7 +603,7 @@ export function JobWizard({ state, onClose, onCreated }: { state: AppState; onCl
               </ul>
             </>
           ) : (
-            <p>Из программы пропадут адрес, логин и пароль «{dropConn.name || dropConn.host}». Файлы на сервере и копии на диске останутся.</p>
+            <p>The address, login and password for “{dropConn.name || dropConn.host}” will be removed from the app. Files on the server and copies on disk stay.</p>
           )}
         </div>
       )}

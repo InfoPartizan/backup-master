@@ -31,7 +31,7 @@ function Group({ g, open, onToggle }: { g: DumpGroup; open: boolean; onToggle: (
               </span>
               <span className="num text-right text-ink-3">{bytes(f.size)}</span>
               <Button size="sm" variant="ghost" onClick={() => window.bm.reveal(f.path)}>
-                Показать
+                Show
               </Button>
             </li>
           ))}
@@ -51,9 +51,9 @@ export function Dumps({ job, version }: { job: Job; version: string }) {
   return (
     <div className="space-y-3">
       <div className="flex items-baseline justify-between gap-4">
-        <span className="text-[12.5px] text-ink-3">Хранение: {keepText(job.keep)}. Файлы .sql.gz открываются любым архиватором и восстанавливаются штатными mysql или psql.</span>
+        <span className="text-[12.5px] text-ink-3">Retention: {keepText(job.keep)}. The .sql.gz files open in any archive tool and restore with mysql or psql.</span>
         <Button size="sm" onClick={() => window.bm.openPath(job.localPath)}>
-          Открыть папку
+          Open folder
         </Button>
       </div>
       <div className="overflow-hidden rounded-2xl border border-line bg-surface">

@@ -373,7 +373,7 @@ export function Chips({ values, onChange, placeholder, suggestions = [] }: { val
         {values.map((v) => (
           <span key={v} className="mono inline-flex h-6 items-center gap-1 rounded-md border border-line bg-surface-2 pl-2 pr-1 text-[11.5px]">
             {v}
-            <button type="button" className="rounded p-0.5 text-ink-3 hover:text-err" onClick={() => onChange(values.filter((x) => x !== v))} aria-label={`Убрать ${v}`}>
+            <button type="button" className="rounded p-0.5 text-ink-3 hover:text-err" onClick={() => onChange(values.filter((x) => x !== v))} aria-label={`Remove ${v}`}>
               <IX size={11} />
             </button>
           </span>

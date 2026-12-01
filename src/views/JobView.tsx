@@ -57,7 +57,7 @@ export function JobView({ state, job, progress, tab: asked, onTab, onDeleted }: 
 
   const duplicate = async () => {
     const { id: _id, lastRun: _lr, createdAt: _c, link: _link, ...rest } = job;
-    await window.bm.saveJob({ ...rest, name: `${job.name} (копия)` });
+    await window.bm.saveJob({ ...rest, name: `${job.name} (copy)` });
   };
 
   const onScroll = (el: HTMLElement) => {
@@ -98,14 +98,14 @@ export function JobView({ state, job, progress, tab: asked, onTab, onDeleted }: 
             <Collapse open={!compact}>
               <div className="num pt-1 text-[12.5px] text-ink-3">
                 {scheduleText(job.schedule)}
-                {state.settings.paused && job.schedule.kind !== 'manual' ? t(" · расписание на паузе") : next ? ` · следующий ${when(next)}` : ''}
+                {state.settings.paused && job.schedule.kind !== 'manual' ? t(" · расписание на паузе") : next ? ` · next ${when(next)}` : ''}
               </div>
             </Collapse>
           </div>
           <div className={cx('morph flex shrink-0 items-center gap-2', compact ? 'pt-0' : 'pt-4')}>
             {!db && (
               <Button onClick={() => onTab('changes')} icon={isCheck ? <Spinner size={13} /> : <IScan size={14} />} disabled={isRun || queued}>
-                Анализ
+                Compare
               </Button>
             )}
             {isRun || queued ? (
@@ -114,7 +114,7 @@ export function JobView({ state, job, progress, tab: asked, onTab, onDeleted }: 
               </Button>
             ) : (
               <Button variant="primary" size="lg" onClick={start} icon={<IPlay size={12} />} disabled={isCheck || (!conn && !isLocalJob(job))}>
-                Запустить
+                Run
               </Button>
             )}
             <Menu
@@ -182,7 +182,7 @@ export function JobView({ state, job, progress, tab: asked, onTab, onDeleted }: 
           <>
             <div className="flex-1" />
             <Button variant="ghost" onClick={() => setConfirmDelete(false)} disabled={dropping}>
-              Отмена
+              Cancel
             </Button>
             <Button variant="danger" onClick={remove} disabled={dropping}>
               {dropping ? t("Удаляю…") : t("Удалить")}
@@ -191,7 +191,7 @@ export function JobView({ state, job, progress, tab: asked, onTab, onDeleted }: 
         }
       >
         <div className="space-y-3 px-6 py-5 text-[13px] leading-relaxed text-ink-2">
-          <p>«{job.name}» пропадёт из списка вместе с историей. Файлы останутся, если не отметить {db ? t("пункт") : t("пункты")} ниже.</p>
+          <p>“{job.name}” will leave the list, along with its history. Files stay unless you tick the {db ? t("пункт") : t("пункты")} below.</p>
           {!db && <label className="flex items-start gap-2.5">
             <input type="checkbox" className="mt-1 accent-[var(--accent)]" checked={dropRemote} disabled={dropping || !dropReady} onChange={(e) => dropReady && setDropRemote(e.target.checked)} />
             <span>

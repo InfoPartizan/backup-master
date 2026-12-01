@@ -25,17 +25,17 @@ function subtitle(job: Job, running: boolean, queued: boolean, p?: Progress) {
   if (queued) return t("в очереди");
   if (running) {
     if (!p) return t("подключение…");
-    if (p.kind === 'check') return `сверка · ${p.checks} файлов`;
+    if (p.kind === 'check') return `checking · ${p.checks} files`;
     const pct = transferPct(p);
-    if (pct !== null) return `${Math.floor(pct)}% · ${bytes(p.bytes)} из ${bytes(p.totalBytes)}`;
+    if (pct !== null) return `${Math.floor(pct)}% · ${bytes(p.bytes)} of ${bytes(p.totalBytes)}`;
     if (p.bytes || p.transfers) return `${bytes(p.bytes)} · ${t("ищу файлы")}`;
-    return p.checks ? `сверка · ${p.checks} файлов` : t("подключение…");
+    return p.checks ? `checking · ${p.checks} files` : t("подключение…");
   }
   if (job.link && !job.link.ok) return job.link.error;
   const r = job.lastRun;
   if (!r) return t("ещё не запускалось");
   if (r.status === 'error') return r.error || t("ошибка");
-  if (r.status === 'stopped') return `остановлено ${ago(r.startedAt)}`;
+  if (r.status === 'stopped') return `stopped ${ago(r.startedAt)}`;
   return `${ago(r.endedAt)}${r.bytes ? ` · ${bytes(r.bytes)}` : t(" · без изменений")}`;
 }
 

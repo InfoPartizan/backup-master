@@ -63,7 +63,7 @@ function StatusLine({ state, progress, onSelectJob }: { state: AppState; progres
   if (engine.state === 'starting' || engine.state === 'stopped') {
     return (
       <span className="flex items-center gap-2 text-ink-3">
-        <Spinner size={12} /> Запуск движка…
+        <Spinner size={12} /> Starting the engine…
       </span>
     );
   }
@@ -89,8 +89,8 @@ function StatusLine({ state, progress, onSelectJob }: { state: AppState; progres
           <Icon size={13} className="text-accent" />
           <span className="font-medium text-ink">{job?.name}</span>
           <span className="num text-ink-3">
-            {p ? (pct !== null ? `${Math.floor(pct)}% · ${speed(p.speed)}` : p.bytes || p.transfers ? `${bytes(p.bytes)} · ${t("ищу файлы")}` : p.checks ? `сверка · ${p.checks} файлов` : t("подключение…")) : t("подключение…")}
-            {queued ? ` · ещё ${queued} в очереди` : ''}
+            {p ? (pct !== null ? `${Math.floor(pct)}% · ${speed(p.speed)}` : p.bytes || p.transfers ? `${bytes(p.bytes)} · ${t("ищу файлы")}` : p.checks ? `checking · ${p.checks} files` : t("подключение…")) : t("подключение…")}
+            {queued ? ` · ${queued} more queued` : ''}
           </span>
         </button>
       );
@@ -99,9 +99,9 @@ function StatusLine({ state, progress, onSelectJob }: { state: AppState; progres
       <span className="num flex items-center gap-2">
         <span className="h-1.5 w-1.5 rounded-full bg-accent breathe" />
         <span className="text-ink">
-          Копируется {runIds.length} {plural(runIds.length, t("задание"), t("задания"), t("заданий"))}
+          Copying {runIds.length} {plural(runIds.length, t("задание"), t("задания"), t("заданий"))}
         </span>
-        <span className="text-ink-3">· {speed(total)}{queued ? ` · ещё ${queued} в очереди` : ''}</span>
+        <span className="text-ink-3">· {speed(total)}{queued ? ` · ${queued} more queued` : ''}</span>
       </span>
     );
   }
@@ -117,7 +117,7 @@ function StatusLine({ state, progress, onSelectJob }: { state: AppState; progres
 
   const offline = jobs.filter((j) => j.link && !j.link.ok);
   if (offline.length) {
-    const text = offline.length === 1 ? `${offline[0].name}: ${offline[0].link?.error}` : `${offline.length} ${plural(offline.length, t("задание"), t("задания"), t("заданий"))} без связи с диском или сервером`;
+    const text = offline.length === 1 ? `${offline[0].name}: ${offline[0].link?.error}` : `${offline.length} ${plural(offline.length, t("задание"), t("задания"), t("заданий"))} with no link to the disk or server`;
     return (
       <button type="button" className="no-drag flex max-w-[640px] items-center gap-2 rounded-md px-2 py-0.5 hover:bg-sunken/60" onClick={() => onSelectJob(offline[0].id)}>
         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-err" />
@@ -132,7 +132,7 @@ function StatusLine({ state, progress, onSelectJob }: { state: AppState; progres
       <button type="button" className="no-drag flex items-center gap-2 rounded-md px-2 py-0.5 hover:bg-sunken/60" onClick={() => onSelectJob(failed[0].id)}>
         <span className="h-1.5 w-1.5 rounded-full bg-err" />
         <span className="text-ink">
-          {failed.length === 1 ? `${failed[0].name}: последний запуск с ошибкой` : `${failed.length} ${plural(failed.length, t("задание"), t("задания"), t("заданий"))} с ошибкой`}
+          {failed.length === 1 ? `${failed[0].name}: the last run failed` : `${failed.length} ${plural(failed.length, t("задание"), t("задания"), t("заданий"))} with an error`}
         </span>
       </button>
     );
@@ -141,7 +141,7 @@ function StatusLine({ state, progress, onSelectJob }: { state: AppState; progres
   if (settings.paused) {
     return (
       <span className="flex items-center gap-2 text-ink-2">
-        <IPause size={12} /> Расписание на паузе — запуск только вручную
+        <IPause size={12} /> Schedule is paused — runs only when you start them
       </span>
     );
   }
@@ -153,7 +153,7 @@ function StatusLine({ state, progress, onSelectJob }: { state: AppState; progres
       <span className="flex items-center gap-2 text-ink-3">
         <span className="h-1.5 w-1.5 rounded-full bg-ok" />
         <span>
-          {jobs.some((j) => j.lastRun) ? t("Всё в порядке") : t("Готово к работе")} · дальше <span className="text-ink-2">{job?.name}</span> {when(next[1])}
+          {jobs.some((j) => j.lastRun) ? t("Всё в порядке") : t("Готово к работе")} · next <span className="text-ink-2">{job?.name}</span> {when(next[1])}
         </span>
       </span>
     );
@@ -261,10 +261,10 @@ export function TitleBar({
           <button
             type="button"
             onClick={startUpdate}
-            title={`Обновить до ${updateVer}`}
+            title={`Update to ${updateVer}`}
             className="no-drag flex h-7 items-center rounded-md bg-accent px-2.5 text-[12px] font-medium text-white hover:brightness-110"
           >
-            Обновить
+            Update
           </button>
         )}
         {state && (

@@ -24,13 +24,13 @@ export function LiveProgress({ job, p, attempt, retries: retryBudget }: { job: J
   const phase = db
     ? !p
       ? t("Подключаюсь по SSH…")
-      : `Получено ${bytes(p.bytes)} в сжатом виде · прошло ${duration(p.elapsed)}`
+      : `Received ${bytes(p.bytes)} compressed · ${duration(p.elapsed)} elapsed`
     : !p
       ? isLocalJob(job)
         ? t("Читаю папки…")
         : t("Подключаюсь к серверу…")
       : !p.totalBytes && !p.transfers
-        ? `Сравниваю файлы · проверено ${p.checks}${p.totalChecks ? ` из ${p.totalChecks}` : ''}`
+        ? `Comparing files · ${p.checks} checked${p.totalChecks ? ` of ${p.totalChecks}` : ''}`
         : null;
   return (
     <div className="rounded-2xl border border-line bg-surface p-6">
@@ -38,7 +38,7 @@ export function LiveProgress({ job, p, attempt, retries: retryBudget }: { job: J
         <div>
           <div className="eyebrow flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-accent breathe" />
-            {attempt > 1 ? `Повторная попытка ${attempt - 1} из ${retries}` : db ? t("Дамп идёт") : t("Копирование идёт")}
+            {attempt > 1 ? `Retry ${attempt - 1} of ${retries}` : db ? t("Дамп идёт") : t("Копирование идёт")}
           </div>
           <div className="num mt-2 flex items-baseline gap-3">
             <span className="text-[44px] font-light leading-none tracking-[-0.04em] text-ink">{db ? (p ? bytes(p.bytes) : '—') : searching ? bytes(p.bytes) : pct === null ? '—' : `${Math.floor(pct)}%`}</span>
@@ -47,7 +47,7 @@ export function LiveProgress({ job, p, attempt, retries: retryBudget }: { job: J
             ) : (
               p && pct !== null && p.totalBytes > 0 && (
                 <span className="text-[13px] text-ink-3">
-                  {bytes(p.bytes)} из {bytes(p.totalBytes)}
+                  {bytes(p.bytes)} of {bytes(p.totalBytes)}
                 </span>
               )
             )}
@@ -74,7 +74,7 @@ export function LiveProgress({ job, p, attempt, retries: retryBudget }: { job: J
         {pct === null ? <div className="indeterminate h-full w-1/3 rounded-full bg-accent/70" /> : <div className="h-full rounded-full bg-accent transition-[width] duration-700 ease-out" style={{ width: `${Math.max(1.5, pct)}%` }} />}
       </div>
       <div className="num mt-2 flex justify-between text-[11.5px] text-ink-3">
-        <span>{searching ? `${t("Ищу, что ещё копировать")} · ${p?.checks ?? 0} · ${duration(p?.elapsed)}` : phase || `Проверено ${p?.checks ?? 0} · прошло ${duration(p?.elapsed)}`}</span>
+        <span>{searching ? `${t("Ищу, что ещё копировать")} · ${p?.checks ?? 0} · ${duration(p?.elapsed)}` : phase || `${p?.checks ?? 0} checked · ${duration(p?.elapsed)} elapsed`}</span>
         {p && p.errors > 0 && (
           <span className="text-warn">
             {p.errors} {plural(p.errors, t("ошибка"), t("ошибки"), t("ошибок"))}
@@ -121,7 +121,7 @@ function LastRun({ job, run, onRetry }: { job: Job; run?: Job['lastRun']; onRetr
         <div className="text-[14px] font-medium text-ink">{t("Ещё не запускалось")}</div>
         <div className="mt-1 text-[12.5px] text-ink-3">{isDbJob(job) ? t("Каждый запуск — полный дамп каждой выбранной базы.") : t("Первый запуск скачает всё целиком, дальше — только изменения.")}</div>
         <Button variant="primary" className="mt-4" onClick={onRetry}>
-          Запустить сейчас
+          Run now
         </Button>
       </div>
     );
@@ -141,7 +141,7 @@ function LastRun({ job, run, onRetry }: { job: Job; run?: Job['lastRun']; onRetr
             <div>{run.error}</div>
             <div className="mt-2 flex items-center gap-3">
               <Button size="sm" onClick={onRetry} icon={<IRefresh size={12} />}>
-                Повторить
+                Retry
               </Button>
               <button type="button" className="text-[12px] text-ink-3 hover:text-ink" onClick={() => setRaw(!raw)}>
                 {raw ? t("Скрыть детали") : t("Технические детали")}
@@ -186,10 +186,10 @@ function Facts({ job, conn, next, paused }: { job: Job; conn?: Connection; next?
         [t("Расписание"), scheduleText(job.schedule)],
         [t("Следующий запуск"), !paused && !next && job.schedule.kind === 'onchange' ? t("после изменений в папке") : nextText],
         [t("Удалённые файлы"), job.direction === 'bisync' ? t("синхронизируются") : dropsExtras(job) ? t("удаляются и в копии") : t("остаются в копии")],
-        [t("Версии"), job.versions.enabled && job.direction !== 'bisync' ? (job.versions.keepDays > 0 ? `хранятся ${job.versions.keepDays} ${plural(job.versions.keepDays, t("день"), t("дня"), t("дней"))}` : t("хранятся все")) : t("не хранятся")],
+        [t("Версии"), job.versions.enabled && job.direction !== 'bisync' ? (job.versions.keepDays > 0 ? `kept ${job.versions.keepDays} ${plural(job.versions.keepDays, t("день"), t("дня"), t("дней"))}` : t("хранятся все")) : t("не хранятся")],
         [t("Сравнение"), job.compare === 'checksum' ? t("по контрольной сумме") : job.compare === 'size' ? t("только по размеру") : t("по размеру и дате")],
         [t("Фильтры"), filterCount ? `${filterCount} ${plural(filterCount, t("правило"), t("правила"), t("правил"))}` : t("нет")],
-        [t("Потоков"), `${job.perf.transfers}${conn?.concurrency ? ` · сервер до ${conn.concurrency}` : ''}`],
+        [t("Потоков"), `${job.perf.transfers}${conn?.concurrency ? ` · server allows ${conn.concurrency}` : ''}`],
       ];
   return (
     <div className="rounded-2xl border border-line p-5">
@@ -218,7 +218,7 @@ export function Overview({ state, job, conn, progress, onShowHistory }: { state:
             <span className="eyebrow">{t("Лента запусков")}</span>
             {tape.length > 0 && (
               <button type="button" className="num text-[12px] text-ink-3 hover:text-ink" onClick={onShowHistory}>
-                {ok} из {tape.length} успешно · вся история
+                {ok} of {tape.length} succeeded · full history
               </button>
             )}
           </div>

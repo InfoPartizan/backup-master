@@ -73,7 +73,7 @@ function useSpace(p: string, endedAt: number | undefined, running: boolean) {
 }
 
 function SpaceText({ space }: { space: Space }) {
-  return space ? <span className={cx(space.free / space.total < 0.05 && 'text-err')}>свободно {bytes(space.free)} из {bytes(space.total)}</span> : <>{t("диск не найден")}</>;
+  return space ? <span className={cx(space.free / space.total < 0.05 && 'text-err')}>free {bytes(space.free)} of {bytes(space.total)}</span> : <>{t("диск не найден")}</>;
 }
 
 function OpenButton({ path, compact }: { path: string; compact: boolean }) {
@@ -99,7 +99,7 @@ export function Route({ job, conn, progress, running, compact = false }: { job: 
   const sourceSpace = useSpace(localSource ? job.remotePath : '', job.lastRun?.endedAt, running);
   const shield =
     conn?.type === 'sftp' && conn.hostFingerprint ? (
-      <span title={`Ключ сервера закреплён: ${conn.hostFingerprint}`} className="shrink-0 text-ok">
+      <span title={`Server key pinned: ${conn.hostFingerprint}`} className="shrink-0 text-ok">
         <IShield size={13} />
       </span>
     ) : null;
@@ -110,7 +110,7 @@ export function Route({ job, conn, progress, running, compact = false }: { job: 
       eyebrow={engineLabel[job.db.engine]}
       compact={compact}
       title={conn ? connLabel(conn) : t("подключение удалено")}
-      sub={`по SSH · ${dbScopeText(job.db)}`}
+      sub={`over SSH · ${dbScopeText(job.db)}`}
       path={dbTarget(job.db)}
       badge={shield}
     />

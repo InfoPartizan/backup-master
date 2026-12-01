@@ -41,7 +41,7 @@ function RunRow({ run, db }: { run: Run; db: boolean }) {
       </button>
       {open && (
         <div className="fade-in px-4 pb-4 pl-[46px]">
-          {run.attempts > 1 && <div className="mb-2 text-[12px] text-ink-3">Попыток: {run.attempts}</div>}
+          {run.attempts > 1 && <div className="mb-2 text-[12px] text-ink-3">Attempts: {run.attempts}</div>}
           {run.rawError && <pre className="mono selectable mb-3 max-h-32 overflow-auto whitespace-pre-wrap break-all rounded-lg border border-line bg-surface p-2.5 text-[11px] text-ink-2">{run.rawError}</pre>}
           {items.length === 0 ? (
             <div className="text-[12px] text-ink-3">{t("Список файлов пуст.")}</div>
@@ -94,7 +94,7 @@ export function History({ job, version }: { job: Job; version: string }) {
             <ILayers size={14} className="text-ink-3" />
             <span className="text-[13px] font-medium">{t("Прежние версии")}</span>
             <span className="text-[12px] text-ink-3">
-              {job.versions.keepDays > 0 ? `заменённые и удалённые файлы, хранятся ${job.versions.keepDays} дн.` : t("заменённые и удалённые файлы, хранятся все")}
+              {job.versions.keepDays > 0 ? `replaced and deleted files, kept ${job.versions.keepDays} days` : t("заменённые и удалённые файлы, хранятся все")}
             </span>
           </div>
           {versions.length === 0 ? (
@@ -106,7 +106,7 @@ export function History({ job, version }: { job: Job; version: string }) {
                   <IFolder size={14} className="text-ink-3" />
                   <span className="num min-w-0 flex-1 truncate text-[12.5px]">{when(v.at)}</span>
                   <Button size="sm" variant="ghost" onClick={() => window.bm.openPath(v.path)}>
-                    Открыть
+                    Open
                   </Button>
                 </div>
               ))}

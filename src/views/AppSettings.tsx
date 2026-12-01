@@ -10,11 +10,11 @@ import { IArrowLeft, IGear, IInfo, IPlug, IPlus, IServer, IShield, ITerminal, IT
 export type SettingsTab = 'general' | 'speed' | 'connections' | 'log' | 'about';
 
 const TABS: { id: SettingsTab; label: string; icon: typeof IGear }[] = [
-  { id: 'general', label: 'Общие', icon: IGear },
-  { id: 'speed', label: 'Скорость', icon: IGauge },
-  { id: 'connections', label: 'Подключения', icon: IPlug },
-  { id: 'log', label: 'Журнал', icon: ITerminal },
-  { id: 'about', label: 'О программе', icon: IInfo },
+  { id: 'general', label: 'General', icon: IGear },
+  { id: 'speed', label: 'Speed', icon: IGauge },
+  { id: 'connections', label: 'Connections', icon: IPlug },
+  { id: 'log', label: 'Log', icon: ITerminal },
+  { id: 'about', label: 'About', icon: IInfo },
 ];
 
 function Connections({ state }: { state: AppState }) {
@@ -27,7 +27,7 @@ function Connections({ state }: { state: AppState }) {
     return (
       <div>
         <button type="button" onClick={() => setEdit(null)} className="mb-4 flex items-center gap-1.5 text-[12.5px] text-ink-3 hover:text-ink">
-          <IArrowLeft size={13} /> Все подключения
+          <IArrowLeft size={13} /> All connections
         </button>
         <ConnectionForm initial={edit === 'new' ? undefined : edit} onSaved={() => setEdit(null)} onCancel={() => setEdit(null)} />
       </div>
@@ -38,7 +38,7 @@ function Connections({ state }: { state: AppState }) {
       <div className="mb-4 flex items-center justify-between">
         <p className="text-[12.5px] text-ink-3">{t("Одно подключение можно использовать в нескольких заданиях.")}</p>
         <Button size="sm" icon={<IPlus size={13} />} onClick={() => setEdit('new')}>
-          Добавить
+          Add
         </Button>
       </div>
       {state.connections.length === 0 ? (
@@ -58,7 +58,7 @@ function Connections({ state }: { state: AppState }) {
                     {c.hostFingerprint && <IShield size={12} className="text-ok" />}
                   </div>
                   <div className="mono truncate text-[11.5px] text-ink-3">
-                    {protoLabel(c)} · {connLabel(c)} · {n ? `${n} зад.` : t("не используется")}
+                    {protoLabel(c)} · {connLabel(c)} · {n ? `${n} jobs` : t("не используется")}
                   </div>
                 </button>
                 <IconButton label={t("Удалить")} className="opacity-0 group-hover:opacity-100" onClick={() => setDrop(c)}>
@@ -90,7 +90,7 @@ function Connections({ state }: { state: AppState }) {
                   setDrop(null);
                 }}
               >
-                Удалить
+                Delete
               </Button>
             )}
           </>
@@ -100,7 +100,7 @@ function Connections({ state }: { state: AppState }) {
           <div className="px-6 py-5 text-[13px] leading-relaxed text-ink-2">
             {usedBy.length ? (
               <>
-                <p>«{drop.name || drop.host}» используется в заданиях. Сначала удалите их полностью:</p>
+                <p>“{drop.name || drop.host}” is used by jobs. Delete those jobs first:</p>
                 <ul className="mt-2 list-disc pl-5 text-ink">
                   {usedBy.map((j) => (
                     <li key={j.id}>{j.name}</li>
@@ -108,7 +108,7 @@ function Connections({ state }: { state: AppState }) {
                 </ul>
               </>
             ) : (
-              <p>Из программы пропадут адрес, логин и пароль «{drop.name || drop.host}». Файлы на сервере и копии на диске останутся.</p>
+              <p>The address, login and password for “{drop.name || drop.host}” will be removed from the app. Files on the server and copies on disk stay.</p>
             )}
           </div>
         )}
@@ -131,11 +131,11 @@ function Log() {
     <div className="flex h-full flex-col">
       <div className="mb-3 flex items-center gap-3">
         <label className="flex items-center gap-2 text-[12.5px] text-ink-2">
-          <Toggle checked={onlyProblems} onChange={setOnlyProblems} /> Только ошибки
+          <Toggle checked={onlyProblems} onChange={setOnlyProblems} /> Errors only
         </label>
         <div className="flex-1" />
         <Button size="sm" onClick={() => navigator.clipboard.writeText(logs.map((l) => `${l.t} ${l.level.toUpperCase()} ${l.object ? `${l.object}: ` : ''}${l.msg}`).join('\n'))}>
-          Скопировать всё
+          Copy all
         </Button>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto rounded-xl border border-line bg-sunken/40 p-2">
@@ -264,7 +264,7 @@ export function AppSettings({ state, tab, onTab, onClose }: { state: AppState; t
                   title={t("Общее ограничение скорости")}
                   desc={
                     <>
-                      На все задания сразу. <span className="mono">5M</span> {t("— 5 МБ/с,")} <span className="mono">1M:5M</span> {t("— выгрузка 1, скачивание 5. По времени суток:")} <span className="mono">08:00,2M 22:00,off</span>. Пусто — без ограничения.
+                      Shared by every running job. <span className="mono">5M</span> {t("— 5 МБ/с,")} <span className="mono">1M:5M</span> {t("— выгрузка 1, скачивание 5. По времени суток:")} <span className="mono">08:00,2M 22:00,off</span>. Empty means no limit.
                       {bwError && <span className="mt-1 block text-err">{bwError}</span>}
                     </>
                   }
@@ -299,12 +299,12 @@ export function AppSettings({ state, tab, onTab, onClose }: { state: AppState; t
                 </Row>
                 <Row title={t("Папка с настройками")} desc={<span className="mono break-all">{state.dataDir}</span>}>
                   <Button size="sm" onClick={() => window.bm.openPath(state.dataDir)}>
-                    Открыть
+                    Open
                   </Button>
                 </Row>
                 <Row title={t("Выйти из программы")} desc={t("Остановит задания по расписанию до следующего запуска.")}>
                   <Button size="sm" variant="danger" onClick={() => window.bm.quit()}>
-                    Выйти
+                    Quit
                   </Button>
                 </Row>
               </div>

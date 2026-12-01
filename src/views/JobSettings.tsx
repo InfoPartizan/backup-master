@@ -120,7 +120,7 @@ export function JobSettings({ state, job, onDelete, onScroll }: { state: AppStat
 
   const duplicate = async () => {
     const { id: _id, lastRun: _lr, createdAt: _c, ...rest } = draft;
-    await window.bm.saveJob({ ...rest, name: `${draft.name} (копия)` });
+    await window.bm.saveJob({ ...rest, name: `${draft.name} (copy)` });
   };
 
   return (
@@ -171,7 +171,7 @@ export function JobSettings({ state, job, onDelete, onScroll }: { state: AppStat
                 <div className="flex gap-2">
                   <input className="field mono" value={draft.remotePath} onChange={(e) => set('remotePath', e.target.value)} spellCheck={false} />
                   <Button onClick={pickSource} icon={<IFolder size={13} />}>
-                    Выбрать
+                    Choose
                   </Button>
                 </div>
               </Field>
@@ -190,7 +190,7 @@ export function JobSettings({ state, job, onDelete, onScroll }: { state: AppStat
                             setDraft((d) => ({ ...d, remotePath: next[0] || '', remotePaths: next.length > 1 ? next : [] }));
                           }}
                         >
-                          Убрать
+                          Remove
                         </button>
                       </div>
                     ))}
@@ -226,7 +226,7 @@ export function JobSettings({ state, job, onDelete, onScroll }: { state: AppStat
               <div className="flex gap-2">
                 <input className="field mono" value={draft.localPath} onChange={(e) => set('localPath', e.target.value)} spellCheck={false} />
                 <Button onClick={pickLocal} icon={<IFolder size={13} />}>
-                  Выбрать
+                  Choose
                 </Button>
               </div>
             </Field>
@@ -402,7 +402,7 @@ export function JobSettings({ state, job, onDelete, onScroll }: { state: AppStat
               title={t("Ограничение скорости")}
               desc={
                 <>
-                  Например <span className="mono">2M</span> {t("— 2 МБ/с. По времени суток:")} <span className="mono">08:00,1M 23:00,off</span> — днём медленно, ночью без ограничений. Пока идёт это задание, остальные тоже не превысят этот предел.
+                  For example <span className="mono">2M</span> {t("— 2 МБ/с. По времени суток:")} <span className="mono">08:00,1M 23:00,off</span> — slower during the day, unlimited at night. While this job runs, the others stay under this limit too.
                   {bwError && <span className="mt-1 block text-err">{bwError}</span>}
                 </>
               }
@@ -433,7 +433,7 @@ export function JobSettings({ state, job, onDelete, onScroll }: { state: AppStat
           <div className="flex max-w-[720px] items-center gap-3">
             <Button onClick={duplicate}>{t("Дублировать")}</Button>
             <Button variant="danger" onClick={onDelete}>
-              Удалить задание
+              Delete job
             </Button>
             <span className="text-[12px] text-ink-3">{t("Файлы на диске и на сервере не удаляются.")}</span>
           </div>
@@ -444,10 +444,10 @@ export function JobSettings({ state, job, onDelete, onScroll }: { state: AppStat
         <div className="sheet-in absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-3 rounded-xl border border-line bg-surface py-2 pl-4 pr-2 shadow-pop">
           <span className="text-[12.5px] text-ink-2">{t("Есть несохранённые изменения")}</span>
           <Button variant="ghost" size="sm" onClick={() => setDraft(structuredClone(job))}>
-            Отменить
+            Cancel
           </Button>
           <Button variant="primary" size="sm" onClick={save} disabled={saving}>
-            Сохранить
+            Save
           </Button>
         </div>
       )}
@@ -459,9 +459,9 @@ export function JobSettings({ state, job, onDelete, onScroll }: { state: AppStat
         width={640}
         footer={
           <>
-            <span className="mono min-w-0 flex-1 truncate text-[12px] text-ink-2">{picked.length > 1 ? `${picked.length} папки` : remoteAbs(conn, picked[0] || browsePath)}</span>
+            <span className="mono min-w-0 flex-1 truncate text-[12px] text-ink-2">{picked.length > 1 ? `${picked.length} folders` : remoteAbs(conn, picked[0] || browsePath)}</span>
             <Button variant="ghost" onClick={() => setBrowse(false)}>
-              Отмена
+              Cancel
             </Button>
             <Button
               variant="primary"

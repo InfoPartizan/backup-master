@@ -228,7 +228,7 @@ export function ConnectionForm({
                   <div className="mono truncate text-[11.5px] text-ink-3">{f.keyFile || (keyLoaded ? t("хранится зашифрованным") : 'OpenSSH: id_ed25519, id_rsa')}</div>
                 </div>
                 <Button size="sm" onClick={pickKey} icon={<IFolder size={13} />}>
-                  Выбрать файл
+                  Choose file
                 </Button>
               </div>
               <Disclosure title={t("Вставить ключ текстом")}>
@@ -250,7 +250,7 @@ export function ConnectionForm({
 
       {f.type === 'ftp' && f.tls === 'none' && (
         <Callout tone="warn" icon={<IAlert size={14} className="text-warn" />}>
-          Без шифрования пароль и файлы идут по сети открытым текстом. Если хостинг поддерживает FTPS — включите его в разделе «Дополнительно».
+          Without encryption the password and files travel in the clear. If the host supports FTPS, turn it on under Advanced.
         </Callout>
       )}
 
@@ -357,7 +357,7 @@ export function ConnectionForm({
           {test.ok ? (
             <Callout tone="ok" icon={<ICheck size={14} className="text-ok" />}>
               <div className="font-medium">
-                Подключено за <span className="num">{test.ms}</span> мс
+                Connected in <span className="num">{test.ms}</span> ms
               </div>
               <div className="mt-1 space-y-0.5 text-ink-2">
                 {test.fingerprint && f.verifyHost !== false && (
@@ -367,7 +367,7 @@ export function ConnectionForm({
                 )}
                 {test.about?.total ? (
                   <div className="num">
-                    Свободно {bytes(test.about.free)} из {bytes(test.about.total)}
+                    Free {bytes(test.about.free)} of {bytes(test.about.total)}
                   </div>
                 ) : null}
                 {test.dirs && test.dirs.length > 0 && (
@@ -404,7 +404,7 @@ export function ConnectionForm({
         <div className="flex-1" />
         {onCancel && (
           <Button variant="ghost" onClick={onCancel}>
-            Отмена
+            Cancel
           </Button>
         )}
         <Button variant="primary" onClick={save} disabled={!valid || saving || (test !== null && !test.ok)}>

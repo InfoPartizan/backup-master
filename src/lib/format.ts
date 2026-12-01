@@ -1,4 +1,4 @@
-import { getLang, t } from './i18n';
+import { t } from './i18n';
 import { LOCAL, type Connection, type DbConfig, type DbEngine, type Job, type Keep, type Progress, type Schedule } from './types';
 
 export const isLocalJob = (job: Pick<Job, 'connectionId'>) => job.connectionId === LOCAL;
@@ -22,10 +22,9 @@ export function transferPct(p?: Pick<Progress, 'bytes' | 'totalBytes' | 'speed' 
 export const engineLabel: Record<DbEngine, string> = { mysql: 'MySQL / MariaDB', postgres: 'PostgreSQL' };
 
 export function dbScopeText(db: DbConfig) {
-  const en = getLang() === 'en';
-  if (db.databases.length === 1) return en ? `database ${db.databases[0]}` : `база ${db.databases[0]}`;
+  if (db.databases.length === 1) return `database ${db.databases[0]}`;
   if (db.databases.length) return `${db.databases.length} ${plural(db.databases.length, t("база"), t("базы"), t("баз"))}`;
-  if (db.exclude.length) return en ? `all databases except ${db.exclude.length}` : `все базы, кроме ${db.exclude.length}`;
+  if (db.exclude.length) return `all databases except ${db.exclude.length}`;
   return t("все базы");
 }
 
@@ -34,28 +33,19 @@ export const dbTarget = (db: DbConfig) => `${db.user ? `${db.user}@` : ''}${db.h
 
 export function keepText(k: Keep) {
   const parts = [];
-  const en = getLang() === 'en';
-  if (k.hours) parts.push(en ? `all for ${k.hours} ${plural(k.hours, 'hour', 'hours', 'hours')}` : `все за ${k.hours} ${plural(k.hours, t("час"), t("часа"), t("часов"))}`);
-  if (k.days) parts.push(en ? `one per day for ${k.days} ${plural(k.days, 'day', 'days', 'days')}` : `по одной в день ${k.days} ${plural(k.days, t("день"), t("дня"), t("дней"))}`);
-  if (k.weeks) parts.push(en ? `one per week for ${k.weeks} ${plural(k.weeks, 'week', 'weeks', 'weeks')}` : `по одной в неделю ${k.weeks} ${plural(k.weeks, t("неделю"), t("недели"), t("недель"))}`);
-  return parts.length ? parts.join(en ? ', then ' : t(", затем ")) : t("все дампы, без удаления");
+  if (k.hours) parts.push(`all for ${k.hours} ${plural(k.hours, 'hour', 'hours', 'hours')}`);
+  if (k.days) parts.push(`one per day for ${k.days} ${plural(k.days, 'day', 'days', 'days')}`);
+  if (k.weeks) parts.push(`one per week for ${k.weeks} ${plural(k.weeks, 'week', 'weeks', 'weeks')}`);
+  return parts.length ? parts.join(', then ') : t("все дампы, без удаления");
 }
 
-export const keepShort = (k: Keep) => {
-  const en = getLang() === 'en';
-  return k.hours || k.days || k.weeks
-    ? [k.hours && `${k.hours} ${en ? 'h' : 'ч'}`, k.days && `${k.days} ${en ? 'd' : 'дн'}`, k.weeks && `${k.weeks} ${en ? 'w' : 'нед'}`].filter(Boolean).join(' · ')
+export const keepShort = (k: Keep) =>
+  k.hours || k.days || k.weeks
+    ? [k.hours && `${k.hours} h`, k.days && `${k.days} d`, k.weeks && `${k.weeks} w`].filter(Boolean).join(' · ')
     : t("всё");
-};
 
-export function plural(n: number, one: string, few: string, many: string) {
-  if (getLang() === 'en') return Math.abs(n) === 1 ? one : many;
-  const a = Math.abs(n) % 100;
-  const b = a % 10;
-  if (a > 10 && a < 20) return many;
-  if (b > 1 && b < 5) return few;
-  if (b === 1) return one;
-  return many;
+export function plural(n: number, one: string, _few: string, many: string) {
+  return Math.abs(n) === 1 ? one : many;
 }
 
 const units = () => [t("Б"), t("КБ"), t("МБ"), t("ГБ"), t("ТБ")];
@@ -70,20 +60,19 @@ export function bytes(n: number | undefined | null, digits = 1) {
   }
   const d = i === 0 ? 0 : v >= 100 ? 0 : digits;
   const num = v.toFixed(d);
-  return `${getLang() === 'en' ? num : num.replace('.', ',')} ${list[i]}`;
+  return `${num} ${list[i]}`;
 }
 
-export const speed = (n: number) => `${bytes(n)}${getLang() === 'en' ? '/s' : '/с'}`;
+export const speed = (n: number) => `${bytes(n)}/s`;
 
 export function duration(sec: number | null | undefined) {
   if (sec == null || !isFinite(sec)) return '—';
   const s = Math.max(0, Math.round(sec));
-  const en = getLang() === 'en';
-  if (s < 60) return `${s} ${en ? 's' : 'с'}`;
+  if (s < 60) return `${s} s`;
   const m = Math.floor(s / 60);
-  if (m < 60) return en ? `${m} min${s % 60 && m < 10 ? ` ${s % 60} s` : ''}` : `${m} мин${s % 60 && m < 10 ? ` ${s % 60} с` : ''}`;
+  if (m < 60) return `${m} min${s % 60 && m < 10 ? ` ${s % 60} s` : ''}`;
   const h = Math.floor(m / 60);
-  return en ? `${h} h${m % 60 ? ` ${m % 60} min` : ''}` : `${h} ч${m % 60 ? ` ${m % 60} мин` : ''}`;
+  return `${h} h${m % 60 ? ` ${m % 60} min` : ''}`;
 }
 
 const months = () => [t("янв"), t("фев"), t("мар"), t("апр"), t("мая"), t("июн"), t("июл"), t("авг"), t("сен"), t("окт"), t("ноя"), t("дек")];
@@ -96,18 +85,17 @@ function dayDiff(a: Date, b: Date) {
   return Math.round((x - y) / 86400000);
 }
 
-/** t("сегодня в 03:10"), t("вчера в 16:00"), t("12 окт в 03:00") */
+/** "today at 03:10", "yesterday at 16:00", "Oct 12 at 03:00" */
 export function when(ts: number | string | undefined | null) {
   if (!ts) return '';
   const d = new Date(ts);
   const now = new Date();
   const diff = dayDiff(d, now);
-  const en = getLang() === 'en';
-  if (diff === 0) return en ? `today at ${clock(d)}` : `сегодня в ${clock(d)}`;
-  if (diff === -1) return en ? `yesterday at ${clock(d)}` : `вчера в ${clock(d)}`;
-  if (diff === 1) return en ? `tomorrow at ${clock(d)}` : `завтра в ${clock(d)}`;
+  if (diff === 0) return `today at ${clock(d)}`;
+  if (diff === -1) return `yesterday at ${clock(d)}`;
+  if (diff === 1) return `tomorrow at ${clock(d)}`;
   const year = d.getFullYear() !== now.getFullYear() ? ` ${d.getFullYear()}` : '';
-  return en ? `${months()[d.getMonth()]} ${d.getDate()}${year} at ${clock(d)}` : `${d.getDate()} ${months()[d.getMonth()]}${year} в ${clock(d)}`;
+  return `${months()[d.getMonth()]} ${d.getDate()}${year} at ${clock(d)}`;
 }
 
 export function ago(ts: number | undefined | null) {
@@ -116,11 +104,11 @@ export function ago(ts: number | undefined | null) {
   if (s < 45) return t("только что");
   if (s < 3600) {
     const m = Math.round(s / 60);
-    return getLang() === 'en' ? `${m} ${plural(m, 'minute', 'minutes', 'minutes')} ago` : `${m} ${plural(m, t("минуту"), t("минуты"), t("минут"))} назад`;
+    return `${m} ${plural(m, 'minute', 'minutes', 'minutes')} ago`;
   }
   if (s < 6 * 3600) {
     const h = Math.round(s / 3600);
-    return getLang() === 'en' ? `${h} ${plural(h, 'hour', 'hours', 'hours')} ago` : `${h} ${plural(h, t("час"), t("часа"), t("часов"))} назад`;
+    return `${h} ${plural(h, 'hour', 'hours', 'hours')} ago`;
   }
   return when(ts);
 }
@@ -134,28 +122,27 @@ const dayShort = () => [t("Вс"), t("Пн"), t("Вт"), t("Ср"), t("Чт"), t
 
 export function scheduleText(s: Schedule | undefined) {
   if (!s) return t("Вручную");
-  const en = getLang() === 'en';
   switch (s.kind) {
     case 'interval': {
       const n = Number(s.every) || 60;
-      if (n < 60) return en ? `Every ${n} ${plural(n, 'minute', 'minutes', 'minutes')}` : `Каждые ${n} ${plural(n, t("минуту"), t("минуты"), t("минут"))}`;
+      if (n < 60) return `Every ${n} ${plural(n, 'minute', 'minutes', 'minutes')}`;
       const h = Math.round(n / 60);
       if (h === 1) return t("Каждый час");
-      return en ? `Every ${h} ${plural(h, 'hour', 'hours', 'hours')}` : `Каждые ${h} ${plural(h, t("час"), t("часа"), t("часов"))}`;
+      return `Every ${h} ${plural(h, 'hour', 'hours', 'hours')}`;
     }
     case 'daily':
-      return en ? `Every day at ${s.time}` : `Каждый день в ${s.time}`;
+      return `Every day at ${s.time}`;
     case 'weekly': {
       const days = [...(s.days || [])].sort();
       const key = days.join(',');
-      if (key === '1,2,3,4,5') return en ? `Weekdays at ${s.time}` : `По будням в ${s.time}`;
-      if (key === '0,6') return en ? `Weekends at ${s.time}` : `По выходным в ${s.time}`;
-      if (days.length === 7) return en ? `Every day at ${s.time}` : `Каждый день в ${s.time}`;
+      if (key === '1,2,3,4,5') return `Weekdays at ${s.time}`;
+      if (key === '0,6') return `Weekends at ${s.time}`;
+      if (days.length === 7) return `Every day at ${s.time}`;
       const order = [1, 2, 3, 4, 5, 6, 0].filter((d) => days.includes(d));
-      return en ? `${order.map((d) => dayShort()[d]).join(', ')} at ${s.time}` : `${order.map((d) => dayShort()[d]).join(', ')} в ${s.time}`;
+      return `${order.map((d) => dayShort()[d]).join(', ')} at ${s.time}`;
     }
     case 'cron':
-      return en ? `Cron ${s.cron || '—'}` : `По правилу ${s.cron || '—'}`;
+      return `Cron ${s.cron || '—'}`;
     case 'onchange':
       return t("Сразу после изменений");
     default:
@@ -215,7 +202,7 @@ export function shortPath(p: string, max = 46) {
 }
 
 export const jobDirectionText = (job: Job) => {
-  if (isDbJob(job)) return `${getLang() === 'en' ? 'Dump' : 'Дамп'} ${engineLabel[job.db.engine]}`;
+  if (isDbJob(job)) return `Dump ${engineLabel[job.db.engine]}`;
   const local = isLocalJob(job);
   if (job.direction === 'bisync') return local ? t("Две папки в обе стороны") : t("В обе стороны");
   if (local) return t("Из папки в папку");
