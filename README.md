@@ -2,7 +2,7 @@
 
 Backup Master copies servers, site files and databases onto a disk you control. Nothing is uploaded to a third-party cloud. The first run copies everything. Later runs send only what changed.
 
-![Backup Master](docs/screenshot.png)
+![Backup jobs](docs/screenshots/01-jobs.png)
 
 This repository is the community edition. It has no account, no license server and no device binding. Signed installers, updates and support are on the website:
 
@@ -28,6 +28,22 @@ npm run dev
 `npm install` downloads the rclone binary for the current platform into `vendor/rclone/`. That folder is not part of the git history.
 
 Open the app and create a backup. Passwords you type are encrypted with a key that stays on this computer.
+
+## Screenshots
+
+Jobs, a database copy, dump files, run history and statistics. The servers in these pictures are the documentation addresses `203.0.113.0/24`. They are not real hosts.
+
+| Jobs | Database over SSH |
+| --- | --- |
+| ![Jobs](docs/screenshots/01-jobs.png) | ![Database](docs/screenshots/02-database.png) |
+
+| Dump files | History |
+| --- | --- |
+| ![Dumps](docs/screenshots/03-dumps.png) | ![History](docs/screenshots/04-history.png) |
+
+| Statistics | Connections |
+| --- | --- |
+| ![Statistics](docs/screenshots/05-statistics.png) | ![Connections](docs/screenshots/07-connections.png) |
 
 ## Official builds
 
