@@ -6,7 +6,7 @@ Backup Master copies servers, site files and databases onto a disk you control. 
 
 This repository is the community edition. It has no account, no license server and no device binding. Signed installers, updates and support are on the website:
 
-<a href="https://backup-master.ru/" target="_blank" rel="noopener noreferrer"><strong>https://backup-master.ru</strong></a>
+**https://backup-master.ru**
 
 ## What it copies
 
@@ -49,12 +49,12 @@ Jobs, a database copy, dump files, run history and statistics. The servers in th
 
 Ready installers for macOS, Windows and Linux:
 
-<a href="https://backup-master.ru/download/" target="_blank" rel="noopener noreferrer">https://backup-master.ru/download/</a>
+https://backup-master.ru/download/
 
 ## Engine
 
-File transfer is done by <a href="https://rclone.org" target="_blank" rel="noopener noreferrer">rclone</a>, written by <a href="https://www.craig-wood.com/nick/" target="_blank" rel="noopener noreferrer">Nick Craig-Wood</a> and published under the MIT license. Backup Master does not modify rclone. It downloads an official build and runs it. The license text is in <a href="NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a>.
+File transfer is done by [rclone](https://rclone.org), written by [Nick Craig-Wood](https://www.craig-wood.com/nick/) and published under the MIT license. Backup Master does not modify rclone. It downloads an official build and runs it. The license text is in [NOTICE](NOTICE).
 
 ## License
 
-The community edition in this repository is MIT. See <a href="LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>.
+The community edition in this repository is MIT. See [LICENSE](LICENSE).
